@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaBuild — Branding Case Study | Daniyal Javed</title>
+<meta name="description" content="Brand identity case study for NovaBuild Construction — logo design, color system, typography, and mockups by Daniyal Javed.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0A1628;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --steel: #6B7A8D;
+    --cloud: #F4F6F8;
+    --white: #ffffff;
+    --dark: #0C0C0C;
+    --cream: #D7E2EA;
+    --purple: #B600A8;
+  }
+
+  html { font-size: 15px; scroll-behavior: smooth; }
+
+  body {
+    background: #0C0C0C;
+    color: #D7E2EA;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* FADE ANIMATIONS */
+  .anim { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.25,.1,.25,1), transform .7s cubic-bezier(.25,.1,.25,1); }
+  .anim.visible { opacity: 1; transform: none; }
+  .anim-delay-1 { transition-delay: .1s; }
+  .anim-delay-2 { transition-delay: .2s; }
+  .anim-delay-3 { transition-delay: .3s; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px;
+    background: rgba(12,12,12,.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid rgba(215,226,234,.08);
+  }
+  .nav-logo {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700; font-size: 15px;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none;
+  }
+  .nav-logo span { color: var(--purple); }
+  .nav-back {
+    font-size: 13px; font-weight: 500;
+    color: rgba(215,226,234,.5);
+    text-decoration: none; letter-spacing: .05em;
+    display: flex; align-items: center; gap: 8px;
+    transition: color .2s;
+  }
+  .nav-back:hover { color: var(--cream); }
+
+  /* CONTAINER */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 40px; }
+
+  /* HERO */
+  .hero {
+    padding: 140px 0 80px;
+    border-bottom: 0.5px solid rgba(215,226,234,.08);
+    background-color: #0A1628;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .hero-tag::before {
+    content: ''; width: 24px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -.02em; color: var(--white);
+    margin-bottom: 20px;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-size: clamp(.9rem, 1.5vw, 1.1rem);
+    font-weight: 300; line-height: 1.8;
+    color: rgba(215,226,234,.6);
+    max-width: 560px; margin-bottom: 48px;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 0.5px solid rgba(215,226,234,.12);
+    border-radius: 12px; overflow: hidden;
+  }
+  .meta-item {
+    padding: 20px 24px;
+    border-right: 0.5px solid rgba(215,226,234,.08);
+  }
+  .meta-item:last-child { border-right: none; }
+  .meta-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(215,226,234,.3); margin-bottom: 6px;
+  }
+  .meta-val {
+    font-size: 13px; font-weight: 500;
+    color: var(--cream);
+  }
+
+  /* SECTIONS */
+  .section { padding: 80px 0; border-bottom: 0.5px solid rgba(215,226,234,.06); }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-num {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-num::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,.3), transparent);
+  }
+  .section-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600; letter-spacing: -.01em;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .section-sub {
+    font-size: 14px; font-weight: 300;
+    line-height: 1.8; color: rgba(215,226,234,.55);
+    max-width: 600px; margin-bottom: 40px;
+  }
+
+  /* CHALLENGE CARDS */
+  .challenge-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 32px;
+  }
+  .challenge-card {
+    background: rgba(255,255,255,.03);
+    border: 0.5px solid rgba(215,226,234,.08);
+    border-radius: 12px; padding: 24px;
+  }
+  .challenge-card h4 {
+    font-size: 13px; font-weight: 600;
+    color: var(--gold); margin-bottom: 8px;
+    letter-spacing: .05em;
+  }
+  .challenge-card p {
+    font-size: 13px; font-weight: 300;
+    line-height: 1.7; color: rgba(215,226,234,.55);
+  }
+
+  /* LOGO SHOWCASE */
+  .logo-showcase {
+    background: rgba(255,255,255,.02);
+    border: 0.5px solid rgba(215,226,234,.08);
+    border-radius: 16px; padding: 48px;
+    display: flex; align-items: center;
+    justify-content: center; gap: 56px;
+    flex-wrap: wrap; margin-top: 32px;
+  }
+  .logo-variant { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .logo-variant-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(215,226,234,.3);
+  }
+  .logo-primary { display: flex; align-items: center; gap: 12px; }
+  .logo-icon-box {
+    width: 48px; height: 48px;
+    background: var(--navy); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon-box.gold-bg { background: var(--gold); }
+  .logo-wordmark {
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px; font-weight: 600;
+    color: var(--white); letter-spacing: -.02em;
+  }
+  .logo-wordmark.dark { color:#FFFFFF; }
+  .logo-wordmark span { color: var(--gold); }
+  .logo-wordmark.dark span { color:#C9A84C; opacity: .5; }
+  .logo-dark-pill {
+    background: var(--navy); border-radius: 10px;
+    padding: 16px 24px; display: flex;
+    align-items: center; gap: 12px;
+  }
+  .logo-icon-only {
+    width: 64px; height: 64px;
+    background: var(--navy); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* COLOR SYSTEM */
+  .colors-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px; margin-top: 32px;
+  }
+  .color-card {
+    border-radius: 10px; overflow: hidden;
+    border: 0.5px solid rgba(215,226,234,.08);
+  }
+  .color-block { height: 80px; }
+  .color-info { padding: 12px; background: rgba(255,255,255,.03); }
+  .color-name {
+    font-size: 12px; font-weight: 600;
+    color: var(--cream); display: block; margin-bottom: 3px;
+  }
+  .color-hex {
+    font-size: 11px; font-family: 'Courier New', monospace;
+    color: rgba(215,226,234,.35);
+  }
+  .color-role {
+    font-size: 10px; color: rgba(215,226,234,.3);
+    margin-top: 4px; display: block;
+  }
+
+  /* TYPOGRAPHY */
+  .type-showcase {
+    background: rgba(255,255,255,.02);
+    border: 0.5px solid rgba(215,226,234,.08);
+    border-radius: 16px; overflow: hidden;
+    margin-top: 32px;
+  }
+  .type-row {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 24px;
+    padding: 24px 32px;
+    border-bottom: 0.5px solid rgba(215,226,234,.06);
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-sample { color: var(--white); }
+  .type-meta {
+    font-size: 11px; font-family: 'Courier New', monospace;
+    color: rgba(215,226,234,.25); white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* MOCKUPS */
+  .mockups-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-top: 32px;
+  }
+  .mockup-wrap {
+    background: rgba(255,255,255,.02);
+    border: 0.5px solid rgba(215,226,234,.08);
+    border-radius: 16px; padding: 24px;
+  }
+  .mockup-tag {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(215,226,234,.3); margin-bottom: 20px;
+    display: block;
+  }
+
+  /* BIZ CARD */
+  .biz-card {
+    background: var(--navy); border-radius: 10px;
+    padding: 24px; position: relative; overflow: hidden;
+  }
+  .biz-card::before {
+    content: ''; position: absolute;
+    top: 0; right: 0; width: 80px; height: 80px;
+    background: rgba(201,168,76,.06);
+    border-radius: 50%; transform: translate(30%,-30%);
+  }
+  .biz-card-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .biz-card-icon {
+    width: 30px; height: 30px;
+    background: rgba(201,168,76,.15);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .biz-card-wordmark {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--white); letter-spacing: -.01em;
+  }
+  .biz-card-wordmark span { color: var(--gold); }
+  .biz-accent { width: 28px; height: 2px; background: var(--gold); border-radius: 2px; margin-bottom: 14px; }
+  .biz-card-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--white); margin-bottom: 3px;
+  }
+  .biz-card-role {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+  }
+  .biz-card-detail {
+    font-size: 11px; color: rgba(255,255,255,.4);
+    margin-bottom: 4px; display: flex; align-items: center; gap: 6px;
+  }
+
+  /* LETTERHEAD */
+  .letterhead {
+    background: var(--white); border-radius: 10px;
+    padding: 20px; border: none;
+  }
+  .lh-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--navy);
+  }
+  .lh-logo { display: flex; align-items: center; gap: 7px; }
+  .lh-icon {
+    width: 26px; height: 26px;
+    background: var(--navy); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lh-brand {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--navy);
+  }
+  .lh-brand span { color: var(--gold); }
+  .lh-contact-info { text-align: right; font-size: 9px; color: #888; line-height: 1.7; }
+  .lh-subject {
+    font-size: 11px; font-weight: 600;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .lh-body { font-size: 9.5px; color: #555; line-height: 1.75; }
+
+  /* BILLBOARD MOCKUP */
+  .billboard {
+    background: var(--navy); border-radius: 10px;
+    padding: 32px; display: flex;
+    flex-direction: column; justify-content: space-between;
+    min-height: 160px; position: relative; overflow: hidden;
+  }
+  .billboard::after {
+    content: ''; position: absolute;
+    bottom: -20px; right: -20px;
+    width: 100px; height: 100px;
+    border: 1px solid rgba(201,168,76,.15);
+    border-radius: 50%;
+  }
+  .billboard-tag {
+    font-size: 9px; font-weight: 600;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .billboard-headline {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white); line-height: 1.1;
+    letter-spacing: -.01em;
+  }
+  .billboard-sub {
+    font-size: 11px; color: rgba(255,255,255,.4);
+    margin-top: 6px;
+  }
+  .billboard-cta {
+    display: inline-block; margin-top: 16px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .15em; text-transform: uppercase;
+    padding: 8px 18px; border-radius: 999px;
+    width: fit-content;
+  }
+
+  /* EMAIL SIGNATURE */
+  .email-sig {
+    background: var(--white); border-radius: 10px;
+    padding: 20px; border-left: 3px solid var(--gold);
+  }
+  .sig-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--navy); margin-bottom: 2px;
+  }
+  .sig-role {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .sig-divider {
+    width: 100%; height: 0.5px;
+    background: rgba(10,22,40,.1); margin-bottom: 10px;
+  }
+  .sig-detail {
+    font-size: 10px; color: #777;
+    display: flex; align-items: center;
+    gap: 6px; margin-bottom: 4px;
+  }
+  .sig-logo-row { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+  .sig-icon { width: 22px; height: 22px; background: var(--navy); border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .sig-brand { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 600; color: var(--navy); }
+  .sig-brand span { color: var(--gold); }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 0; margin-top: 32px;
+    border: 0.5px solid rgba(215,226,234,.08);
+    border-radius: 12px; overflow: hidden;
+  }
+  .process-step {
+    padding: 24px 20px;
+    border-right: 0.5px solid rgba(215,226,234,.06);
+  }
+  .process-step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: rgba(201,168,76,.2); margin-bottom: 10px;
+  }
+  .step-title {
+    font-size: 12px; font-weight: 600;
+    color: var(--cream); margin-bottom: 6px;
+  }
+  .step-desc {
+    font-size: 11px; font-weight: 300;
+    line-height: 1.65; color: rgba(215,226,234,.4);
+  }
+
+  /* RESULTS */
+  .results-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 16px; margin-top: 32px;
+  }
+  .result-card {
+    background: rgba(255,255,255,.03);
+    border: 0.5px solid rgba(215,226,234,.08);
+    border-radius: 12px; padding: 28px 24px;
+    text-align: center;
+  }
+  .result-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .result-label {
+    font-size: 12px; font-weight: 300;
+    line-height: 1.6; color: rgba(215,226,234,.45);
+  }
+
+  /* CONCEPT BADGE — bottom */
+  .concept-section {
+    padding: 60px 0;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 16px;
+    text-align: center;
+    border-top: 0.5px solid rgba(215,226,234,.06);
+  }
+  .concept-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(201,168,76,.08);
+    border: 1px solid rgba(201,168,76,.2);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .concept-badge::before { content: '◆'; font-size: 8px; }
+  .concept-note {
+    font-size: 13px; font-weight: 300;
+    color: rgba(215,226,234,.35);
+    max-width: 480px; line-height: 1.7;
+  }
+  .concept-note a {
+    color: var(--gold); text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,.3);
+    transition: border-color .2s;
+  }
+  .concept-note a:hover { border-color: var(--gold); }
+
+  /* CTA */
+  .cta-strip {
+    background: linear-gradient(135deg, rgb(0 0 0 / 83%) 0%, rgb(47 46 47 / 75%) 100%);
+    border: 0.5px solid rgba(201,168,76,.12);
+    border-radius: 16px; padding: 48px;
+    text-align: center; margin: 0 0 60px;
+  }
+  .cta-strip h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 600; color: var(--white);
+    margin-bottom: 10px;
+  }
+  .cta-strip p {
+    font-size: 14px; color: rgba(215,226,234,.5);
+    margin-bottom: 28px; font-weight: 300;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+   background: linear-gradient(123deg, #292729 7%, #080808de 37%, #404040a8 72%, #4f4f4f00 100%);
+    border: none; border-radius: 999px;
+    outline: 2px solid #fff; outline-offset: -3px;
+    color: #fff; font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: 14px;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 14px 36px; cursor: pointer;
+    text-decoration: none; transition: opacity .2s;
+  }
+  .btn-cta:hover { opacity: .85; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(215,226,234,.2);
+    border-radius: 999px; color: var(--cream);
+    background: transparent; font-size: 14px;
+    font-weight: 500; padding: 14px 32px;
+    text-decoration: none; transition: border-color .2s;
+  }
+  .btn-ghost:hover { border-color: rgba(215,226,234,.5); }
+  .cta-btns { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid rgba(215,226,234,.06);
+    padding: 28px 48px;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-brand {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700; font-size: 13px;
+    letter-spacing: .1em; color: var(--cream);
+  }
+  .footer-brand span { color: var(--purple); }
+  .footer-copy { font-size: 12px; color: rgba(215,226,234,.25); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .container { padding: 0 20px; }
+    .hero-meta { grid-template-columns: 1fr 1fr; }
+    .meta-item { border-bottom: 0.5px solid rgba(215,226,234,.06); }
+    .colors-grid { grid-template-columns: repeat(3,1fr); }
+    .mockups-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .challenge-grid { grid-template-columns: 1fr; }
+    .logo-showcase { gap: 32px; padding: 32px 20px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">DJ<span>.</span></a>
+  <a href="index.html" class="nav-back">
+    ← Back to Portfolio
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <p class="hero-tag anim">Branding Case Study</p>
+    <h1 class="hero-title anim">NovaBuild <span>Construction</span><br>— Brand Identity</h1>
+    <p class="hero-sub anim">Complete brand identity design for a modern construction company entering the competitive Dallas commercial market. Logo, color system, typography, and brand mockups.</p>
+    <div class="hero-meta anim">
+      <div class="meta-item"><div class="meta-label">Client</div><div class="meta-val">NovaBuild Construction</div></div>
+      <div class="meta-item"><div class="meta-label">Industry</div><div class="meta-val">Commercial Construction</div></div>
+      <div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-val">Logo · Colors · Type · Mockups</div></div>
+      <div class="meta-item"><div class="meta-label">Timeline</div><div class="meta-val">3 Weeks</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 THE CHALLENGE -->
+<section class="section">
+  <div class="container">
+    <div class="section-num anim">01 — The Challenge</div>
+    <h2 class="section-title anim">A new company that needed to look established</h2>
+    <p class="section-sub anim">NovaBuild was entering a competitive Dallas construction market dominated by companies with 20+ years of brand recognition. The founder needed a brand identity that communicated trust, precision, and modernity — without looking generic or corporate.</p>
+    <div class="challenge-grid">
+      <div class="challenge-card anim"><h4>The Problem</h4><p>No existing brand. Walking into client meetings with nothing but a business name — losing contracts to competitors purely on perception.</p></div>
+      <div class="challenge-card anim anim-delay-1"><h4>The Goal</h4><p>Build a brand identity that says "we've been here for decades" — without spending decades building it.</p></div>
+      <div class="challenge-card anim anim-delay-2"><h4>The Audience</h4><p>Commercial property developers, real estate firms, and corporate facility managers across the DFW metroplex.</p></div>
+      <div class="challenge-card anim anim-delay-3"><h4>The Direction</h4><p>Authority + precision. Navy and gold — trust without being boring. Bold without being loud.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section class="section">
+  <div class="container">
+    <div class="section-num anim">02 — Logo Design</div>
+    <h2 class="section-title anim">Three logo variants for every use case</h2>
+    <p class="section-sub anim">The icon is a simplified architectural structure — a building silhouette reduced to its most essential lines. Clean, geometric, and instantly readable at any size.</p>
+    <div class="logo-showcase anim">
+      <!-- Primary -->
+      <div class="logo-variant">
+        <div class="logo-primary">
+          <div class="logo-icon-box">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M4 24L4 11L14 4L24 11L24 24" stroke="#C9A84C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 24V17H17V24" stroke="#C9A84C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 15.5H24" stroke="rgba(201,168,76,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="logo-wordmark dark">Nova<span>Build</span></div>
+        </div>
+        <span class="logo-variant-label">Primary — light background</span>
+      </div>
+      <!-- Dark bg -->
+      <div class="logo-variant">
+        <div class="logo-dark-pill">
+          <div class="logo-icon-box gold-bg">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M4 24L4 11L14 4L24 11L24 24" stroke="#0A1628" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 24V17H17V24" stroke="#0A1628" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-wordmark">Nova<span style="color:var(--gold-light);">Build</span></div>
+        </div>
+        <span class="logo-variant-label">Reversed — dark background</span>
+      </div>
+      <!-- Icon only -->
+      <div class="logo-variant">
+        <div class="logo-icon-only">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M4 32L4 14L18 4L32 14L32 32" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 32V22H23V32" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 20H32" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-variant-label">Icon only — app / favicon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COLOR SYSTEM -->
+<section class="section">
+  <div class="container">
+    <div class="section-num anim">03 — Color System</div>
+    <h2 class="section-title anim">A palette built for authority and trust</h2>
+    <p class="section-sub anim">Deep navy communicates stability and professionalism. Gold adds premium authority. Steel gray handles supporting elements, keeping layouts clean and readable.</p>
+    <div class="colors-grid">
+      <div class="color-card anim">
+        <div class="color-block" style="background:#0A1628;"></div>
+        <div class="color-info">
+          <span class="color-name">Navy</span>
+          <span class="color-hex">#0A1628</span>
+          <span class="color-role">Primary brand</span>
+        </div>
+      </div>
+      <div class="color-card anim anim-delay-1">
+        <div class="color-block" style="background:#C9A84C;"></div>
+        <div class="color-info">
+          <span class="color-name">Gold</span>
+          <span class="color-hex">#C9A84C</span>
+          <span class="color-role">Accent / premium</span>
+        </div>
+      </div>
+      <div class="color-card anim anim-delay-2">
+        <div class="color-block" style="background:#F4F6F8; border:0.5px solid rgba(215,226,234,.1);"></div>
+        <div class="color-info">
+          <span class="color-name">Cloud</span>
+          <span class="color-hex">#F4F6F8</span>
+          <span class="color-role">Light backgrounds</span>
+        </div>
+      </div>
+      <div class="color-card anim anim-delay-3">
+        <div class="color-block" style="background:#6B7A8D;"></div>
+        <div class="color-info">
+          <span class="color-name">Steel</span>
+          <span class="color-hex">#6B7A8D</span>
+          <span class="color-role">Body text / UI</span>
+        </div>
+      </div>
+      <div class="color-card anim">
+        <div class="color-block" style="background:#FFFFFF; border:0.5px solid rgba(215,226,234,.1);"></div>
+        <div class="color-info">
+          <span class="color-name">White</span>
+          <span class="color-hex">#FFFFFF</span>
+          <span class="color-role">Base / clean space</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TYPOGRAPHY -->
+<section class="section">
+  <div class="container">
+    <div class="section-num anim">04 — Typography</div>
+    <h2 class="section-title anim">Two typefaces. One clear hierarchy.</h2>
+    <p class="section-sub anim">Manrope for headings — geometric, modern, commanding. Inter for body — clean, readable, universally trusted. Together they balance personality with professionalism.</p>
+    <div class="type-showcase anim">
+      <div class="type-row">
+        <span class="type-sample" style="font-family:'Manrope',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em;color:#fff;">Building the future.</span>
+        <span class="type-meta">Manrope 700 · 28px · Display</span>
+      </div>
+      <div class="type-row">
+        <span class="type-sample" style="font-family:'Manrope',sans-serif;font-size:20px;font-weight:600;color:#fff;">Commercial construction in Dallas, TX</span>
+        <span class="type-meta">Manrope 600 · 20px · Heading</span>
+      </div>
+      <div class="type-row">
+        <span class="type-sample" style="font-family:'Manrope',sans-serif;font-size:16px;font-weight:500;color:rgba(215,226,234,.7);">Precision-built spaces, on time and on budget.</span>
+        <span class="type-meta">Manrope 500 · 16px · Subheading</span>
+      </div>
+      <div class="type-row">
+        <span class="type-sample" style="font-family:'Inter',sans-serif;font-size:14px;font-weight:300;line-height:1.75;color:rgba(215,226,234,.5);max-width:500px;">NovaBuild delivers precision-built commercial spaces for developers and businesses across Dallas-Fort Worth. Our team combines decades of industry experience with modern project management systems to ensure every project is completed on schedule and within budget.</span>
+        <span class="type-meta">Inter 300 · 14px · Body</span>
+      </div>
+      <div class="type-row">
+        <span class="type-sample" style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#C9A84C;">Licensed & Insured · Dallas, Texas · Est. 2024</span>
+        <span class="type-meta">Inter 600 · 11px · Caption caps</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 MOCKUPS -->
+<section class="section">
+  <div class="container">
+    <div class="section-num anim">05 — Brand Mockups</div>
+    <h2 class="section-title anim">The brand applied to real materials</h2>
+    <p class="section-sub anim">Seeing the brand in context is where it all comes together. Every touchpoint — from business card to email signature — reinforces the same premium, trustworthy identity.</p>
+    <div class="mockups-grid">
+
+      <!-- Business Card -->
+      <div class="mockup-wrap anim">
+        <span class="mockup-tag">Business card</span>
+        <div class="biz-card">
+          <div class="biz-card-logo">
+            <div class="biz-card-icon">
+              <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+                <path d="M4 24L4 11L14 4L24 11L24 24" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11 24V17H17V24" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="biz-card-wordmark">Nova<span>Build</span></div>
+          </div>
+          <div class="biz-accent"></div>
+          <div class="biz-card-name">Marcus Rivera</div>
+          <div class="biz-card-role">Project Director</div>
+          <div class="biz-card-detail">📞 (469) 555-0190</div>
+          <div class="biz-card-detail">✉ marcus@novabuild.com</div>
+          <div class="biz-card-detail">🌐 novabuild.com</div>
+        </div>
+      </div>
+
+      <!-- Letterhead -->
+      <div class="mockup-wrap anim anim-delay-1">
+        <span class="mockup-tag">Letterhead</span>
+        <div class="letterhead">
+          <div class="lh-header">
+            <div class="lh-logo">
+              <div class="lh-icon">
+                <svg width="16" height="16" viewBox="0 0 28 28" fill="none">
+                  <path d="M4 24L4 11L14 4L24 11L24 24" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11 24V17H17V24" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="lh-brand">Nova<span>Build</span></div>
+            </div>
+            <div class="lh-contact-info">123 Commerce St, Dallas TX 75201<br>info@novabuild.com · (469) 555-0190<br>novabuild.com</div>
+          </div>
+          <div class="lh-subject">Re: Riverside Office Complex — Project Proposal</div>
+          <div class="lh-body">Dear Mr. Thompson,<br><br>Thank you for considering NovaBuild for your upcoming commercial development. We are pleased to submit the following proposal for the Riverside Office Complex located in Downtown Dallas.<br><br>Our team brings 15+ years of combined commercial construction experience and a proven track record of delivering projects on schedule and within budget. We look forward to discussing this opportunity further...</div>
+        </div>
+      </div>
+
+      <!-- Billboard / Signage -->
+      <div class="mockup-wrap anim anim-delay-2">
+        <span class="mockup-tag">Site signage / billboard</span>
+        <div class="billboard">
+          <div class="billboard-tag">Commercial Construction · Dallas, TX</div>
+          <div>
+            <div class="billboard-headline">We build<br>what lasts.</div>
+            <div class="billboard-sub">NovaBuild Construction — DFW Metroplex</div>
+            <div class="billboard-cta">Call (469) 555-0190</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Signature -->
+      <div class="mockup-wrap anim anim-delay-3">
+        <span class="mockup-tag">Email signature</span>
+        <div class="email-sig">
+          <div class="sig-name">Marcus Rivera</div>
+          <div class="sig-role">Project Director — NovaBuild</div>
+          <div class="sig-divider"></div>
+          <div class="sig-detail">📞 (469) 555-0190</div>
+          <div class="sig-detail">✉ marcus@novabuild.com</div>
+          <div class="sig-detail">📍 Dallas, Texas</div>
+          <div class="sig-logo-row">
+            <div class="sig-icon">
+              <svg width="14" height="14" viewBox="0 0 28 28" fill="none">
+                <path d="M4 24L4 11L14 4L24 11L24 24" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11 24V17H17V24" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="sig-brand">Nova<span>Build</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 06 PROCESS -->
+<section class="section">
+  <div class="container">
+    <div class="section-num anim">06 — Design Process</div>
+    <h2 class="section-title anim">How we got from brief to brand</h2>
+    <p class="section-sub anim">A structured 4-step process that goes from understanding the client's world to delivering a brand system they can use confidently across every channel.</p>
+    <div class="process-steps anim">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery</div>
+        <div class="step-desc">Deep dive into the client's competitors, target audience, and long-term vision. Define what the brand must communicate.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Concept</div>
+        <div class="step-desc">3 distinct logo directions presented. Client selects a direction. Refinements based on feedback rounds.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">System</div>
+        <div class="step-desc">Build the full color palette, typography scale, and usage rules. Everything documented in a brand guide.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Delivery</div>
+        <div class="step-desc">Final files delivered in all formats — SVG, PNG, PDF. Brand guidelines PDF included for future use.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 RESULTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-num anim">07 — Results</div>
+    <h2 class="section-title anim">A brand that opened doors immediately</h2>
+    <p class="section-sub anim">Within 3 months of launching with the new brand identity, NovaBuild secured their first major commercial contract. The client noted the brand presentation was a significant factor in their decision to choose NovaBuild over two established competitors.</p>
+    <div class="results-grid">
+      <div class="result-card anim"><div class="result-num">$2.4M</div><div class="result-label">First commercial contract secured within 90 days of brand launch</div></div>
+      <div class="result-card anim anim-delay-1"><div class="result-num">3 wks</div><div class="result-label">Full brand identity delivered from brief to final files</div></div>
+      <div class="result-card anim anim-delay-2"><div class="result-num">100%</div><div class="result-label">Client satisfaction — zero revision rounds after final delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+  <div class="cta-strip anim">
+    <h3>Want a brand identity like this?</h3>
+    <p>I build premium brand identities for businesses that want to look as good as they perform.</p>
+    <div class="cta-btns">
+      <a href="mailto:daniyaljaved877@gmail.com" class="btn-cta">Start a Project →</a>
+      <a href="index.html" class="btn-ghost">← Back to Portfolio</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONCEPT BADGE -->
+<div class="container">
+  <div class="concept-section">
+    <div class="concept-badge">Concept Project</div>
+    <p class="concept-note">
+      This is a concept case study created to demonstrate branding and identity design capabilities.
+      NovaBuild Construction is a fictional brand. All work shown — logo, colors, typography, and mockups — was designed from scratch as a portfolio piece.
+      Interested in a real brand identity? <a href="mailto:daniyaljaved877@gmail.com">Let's talk.</a>
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">DJ<span>.</span> Daniyal Javed</div>
+  <p class="footer-copy">© 2025 Daniyal Javed — Funnelexa</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.anim').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
